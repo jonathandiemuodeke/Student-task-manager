@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Student Task Manager</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <p class="brand">Student Task Manager</p>
+        <nav class="nav">
+          <button type="button" id="dashboardButton" class="nav-link active">
+            Dashboard
+          </button>
+          <button type="button" id="allTasksButton" class="nav-link">
+            All tasks
+          </button>
+        </nav>
+        <button type="button" id="addTaskButton" class="btn btn-add">
+          Add task
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- A. DASHBOARD -->
+      <section id="dashboardView">
+        <h1>Dashboard</h1>
+
+        <div class="counts">
+          <div class="count">
+            <span class="count-number" id="totalCount">0</span>
+            <span class="count-label">Total tasks</span>
+          </div>
+          <div class="count">
+            <span class="count-number" id="pendingCount">0</span>
+            <span class="count-label">Pending</span>
+          </div>
+          <div class="count">
+            <span class="count-number" id="completedCount">0</span>
+            <span class="count-label">Completed</span>
+          </div>
+          <div class="count">
+            <span class="count-number overdue-number" id="overdueCount">0</span>
+            <span class="count-label">Overdue</span>
+          </div>
+        </div>
+
+        <h2>Recently added</h2>
+        <ul id="recentList" class="task-list"></ul>
+
+        <button type="button" id="sampleButton" class="btn btn-quiet">
+          Load sample tasks
+        </button>
+      </section>
+
+      <!-- C and D. ALL TASKS, WITH CATEGORIES, SEARCH AND FILTERS -->
+      <section id="tasksView" hidden>
+        <h1>All tasks</h1>
+
+        <div class="categories">
+          <button type="button" id="categoryAll" class="category-btn active">
+            All
+          </button>
+          <button
+            type="button"
+            id="categoryAssignments"
+            class="category-btn cat-assignments"
+          >
+            Assignments
+          </button>
+          <button
+            type="button"
+            id="categoryProjects"
+            class="category-btn cat-projects"
+          >
+            Projects
+          </button>
+          <button
+            type="button"
+            id="categoryExaminations"
+            class="category-btn cat-examinations"
+          >
+            Examinations
+          </button>
+          <button
+            type="button"
+            id="categoryPersonal"
+            class="category-btn cat-personal"
+          >
+            Personal activities
+          </button>
+        </div>
+
+        <div class="panel">
+          <div class="filters">
+            <div class="field field-search">
+              <label for="searchInput">Search</label>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Title, description or course"
+              />
+            </div>
+            <div class="field">
+              <label for="statusFilter">Status</label>
+              <select id="statusFilter">
+                <option value="all">Any status</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+                <option value="overdue">Overdue</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="priorityFilter">Priority</label>
+              <select id="priorityFilter">
+                <option value="all">Any priority</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="resultCount" class="result-count"></p>
+          <ul id="taskList" class="task-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- B. ADD AND EDIT TASK FORM (opens as a pop up window) -->
+    <dialog id="taskDialog">
+      <form id="taskForm" novalidate>
+        <h2 id="formHeading">Add task</h2>
+
+        <div class="field">
+          <label for="titleInput">Task title</label>
+          <input type="text" id="titleInput" maxlength="100" />
+          <p class="error" id="titleError"></p>
+        </div>
+
+        <div class="field">
+          <label for="descriptionInput">Description</label>
+          <textarea id="descriptionInput" rows="3" maxlength="500"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="courseInput">Course or subject</label>
+          <input type="text" id="courseInput" maxlength="60" />
+          <p class="error" id="courseError"></p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="categoryInput">Category</label>
+            <select id="categoryInput">
+              <option value="assignments">Assignments</option>
+              <option value="projects">Projects</option>
+              <option value="examinations">Examinations</option>
+              <option value="personal">Personal activities</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dueDateInput">Due date</label>
+            <input type="date" id="dueDateInput" />
+            <p class="error" id="dueDateError"></p>
+          </div>
+          <div class="field">
+            <label for="priorityInput">Priority</label>
+            <select id="priorityInput">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="dialog-buttons">
+          <button type="button" id="cancelFormButton" class="btn btn-quiet">
+            Cancel
+          </button>
+          <button type="submit" id="saveButton" class="btn">Add task</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- DELETE CONFIRMATION -->
+    <dialog id="deleteDialog" class="dialog-small">
+      <h2>Delete this task?</h2>
+      <p><strong id="deleteTaskName"></strong> will be removed for good.</p>
+      <div class="dialog-buttons">
+        <button type="button" id="cancelDeleteButton" class="btn btn-quiet">
+          Keep task
+        </button>
+        <button type="button" id="confirmDeleteButton" class="btn btn-danger">
+          Delete task
+        </button>
+      </div>
+    </dialog>
+
+    <!-- SHORT MESSAGE THAT POPS UP AT THE BOTTOM -->
+    <p id="message" class="message"></p>
+
+    <script src="./js/script.js"></script>
+  </body>
+</html>
