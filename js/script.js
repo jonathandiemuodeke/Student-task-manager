@@ -3,7 +3,6 @@
 // Plain JavaScript. Read it from top to bottom.
 // =========================================================
 
-
 // ---------------------------------------------------------
 // 1. GET THE ELEMENTS WE NEED FROM THE PAGE
 // ---------------------------------------------------------
@@ -58,7 +57,6 @@ const confirmDeleteButton = document.getElementById("confirmDeleteButton");
 // Pop up message
 const message = document.getElementById("message");
 
-
 // ---------------------------------------------------------
 // 2. THE DATA
 // All tasks are stored in one array. Each task is an object like:
@@ -77,8 +75,8 @@ const message = document.getElementById("message");
 
 let tasks = [];
 
-let editingTaskId = null;   // the id of the task being edited (null means we are adding)
-let deletingTaskId = null;  // the id of the task waiting to be deleted
+let editingTaskId = null; // the id of the task being edited (null means we are adding)
+let deletingTaskId = null; // the id of the task waiting to be deleted
 let currentCategory = "all"; // which category button is selected
 
 // Nicer names to show on screen
@@ -86,15 +84,14 @@ const categoryNames = {
   assignments: "Assignments",
   projects: "Projects",
   examinations: "Examinations",
-  personal: "Personal activities"
+  personal: "Personal activities",
 };
 
 const priorityNames = {
   low: "Low priority",
   medium: "Medium priority",
-  high: "High priority"
+  high: "High priority",
 };
-
 
 // ---------------------------------------------------------
 // 3. LOCAL STORAGE (so tasks are still there after a refresh)
@@ -110,7 +107,7 @@ function loadTasks() {
   const savedText = localStorage.getItem("studentTasks");
 
   if (savedText === null) {
-    tasks = [];  // nothing saved yet
+    tasks = []; // nothing saved yet
     return;
   }
 
@@ -121,7 +118,6 @@ function loadTasks() {
     tasks = [];
   }
 }
-
 
 // ---------------------------------------------------------
 // 4. DATE HELPERS
@@ -149,7 +145,7 @@ function formatDate(dateText) {
     weekday: "short",
     day: "numeric",
     month: "short",
-    year: "numeric"
+    year: "numeric",
   });
 }
 
@@ -157,7 +153,6 @@ function formatDate(dateText) {
 function isOverdue(task) {
   return task.completed === false && task.dueDate < dateInDays(0);
 }
-
 
 // ---------------------------------------------------------
 // 5. ADD, EDIT, COMPLETE AND DELETE
@@ -175,14 +170,22 @@ function addTask(title, description, course, category, dueDate, priority) {
     dueDate: dueDate,
     priority: priority,
     completed: false,
-    createdAt: Date.now()
+    createdAt: Date.now(),
   };
 
   tasks.push(newTask);
   refresh();
 }
 
-function updateTask(id, title, description, course, category, dueDate, priority) {
+function updateTask(
+  id,
+  title,
+  description,
+  course,
+  category,
+  dueDate,
+  priority,
+) {
   const task = findTask(id);
 
   task.title = title;
@@ -197,7 +200,7 @@ function updateTask(id, title, description, course, category, dueDate, priority)
 
 function toggleCompleted(id) {
   const task = findTask(id);
-  task.completed = !task.completed;  // true becomes false, false becomes true
+  task.completed = !task.completed; // true becomes false, false becomes true
   refresh();
 
   if (task.completed) {
@@ -221,7 +224,6 @@ function findTask(id) {
     return task.id === id;
   });
 }
-
 
 // ---------------------------------------------------------
 // 6. DRAWING THE PAGE (the DOM)
@@ -261,10 +263,14 @@ function showDashboard() {
   });
   const recentTasks = newestTasks.slice(0, 5);
 
-  recentList.innerHTML = "";  // remove the old list
+  recentList.innerHTML = ""; // remove the old list
 
   if (recentTasks.length === 0) {
-    recentList.appendChild(createEmptyMessage("No tasks yet. Click Add task to create your first one."));
+    recentList.appendChild(
+      createEmptyMessage(
+        "No tasks yet. Click Add task to create your first one.",
+      ),
+    );
   }
   for (const task of recentTasks) {
     recentList.appendChild(createTaskItem(task));
@@ -294,10 +300,13 @@ function showTaskList() {
   }
 
   if (shown === 0) {
-    taskList.appendChild(createEmptyMessage("No tasks match. Try another search or filter."));
+    taskList.appendChild(
+      createEmptyMessage("No tasks match. Try another search or filter."),
+    );
   }
 
-  resultCount.textContent = "Showing " + shown + " of " + tasks.length + " tasks";
+  resultCount.textContent =
+    "Showing " + shown + " of " + tasks.length + " tasks";
 }
 
 // Returns true if a task should be shown in the full list
@@ -308,7 +317,10 @@ function matchesFilters(task) {
   }
 
   // Priority filter
-  if (priorityFilter.value !== "all" && task.priority !== priorityFilter.value) {
+  if (
+    priorityFilter.value !== "all" &&
+    task.priority !== priorityFilter.value
+  ) {
     return false;
   }
 
@@ -325,7 +337,13 @@ function matchesFilters(task) {
 
   // Search box: look in the title, description and course
   const searchText = searchInput.value.trim().toLowerCase();
-  const taskText = (task.title + " " + task.description + " " + task.course).toLowerCase();
+  const taskText = (
+    task.title +
+    " " +
+    task.description +
+    " " +
+    task.course
+  ).toLowerCase();
   if (taskText.includes(searchText) === false) {
     return false;
   }
@@ -382,8 +400,12 @@ function createTaskItem(task) {
   details.className = "task-details";
   details.appendChild(createSpan("task-due", getDueText(task)));
   details.appendChild(createSpan("", task.course));
-  details.appendChild(createSpan("task-category", categoryNames[task.category]));
-  details.appendChild(createSpan("priority-" + task.priority, priorityNames[task.priority]));
+  details.appendChild(
+    createSpan("task-category", categoryNames[task.category]),
+  );
+  details.appendChild(
+    createSpan("priority-" + task.priority, priorityNames[task.priority]),
+  );
   body.appendChild(details);
 
   // Edit and Delete buttons
@@ -456,7 +478,6 @@ function showMessage(text) {
   }, 2500);
 }
 
-
 // ---------------------------------------------------------
 // 7. SWITCHING BETWEEN THE DASHBOARD AND ALL TASKS
 // ---------------------------------------------------------
@@ -487,7 +508,6 @@ function selectCategory(category, clickedButton) {
 
   showTaskList();
 }
-
 
 // ---------------------------------------------------------
 // 8. THE ADD AND EDIT FORM
@@ -527,7 +547,7 @@ function clearErrors() {
 }
 
 function handleFormSubmit(event) {
-  event.preventDefault();  // stop the browser from reloading the page
+  event.preventDefault(); // stop the browser from reloading the page
 
   const title = titleInput.value.trim();
   const description = descriptionInput.value.trim();
@@ -554,20 +574,27 @@ function handleFormSubmit(event) {
   }
 
   if (isValid === false) {
-    return;  // stop here and let the user fix the form
+    return; // stop here and let the user fix the form
   }
 
   if (editingTaskId === null) {
     addTask(title, description, course, category, dueDate, priority);
     showMessage("Task added");
   } else {
-    updateTask(editingTaskId, title, description, course, category, dueDate, priority);
+    updateTask(
+      editingTaskId,
+      title,
+      description,
+      course,
+      category,
+      dueDate,
+      priority,
+    );
     showMessage("Changes saved");
   }
 
   taskDialog.close();
 }
-
 
 // ---------------------------------------------------------
 // 9. DELETE CONFIRMATION
@@ -585,24 +612,71 @@ function confirmDelete() {
   showMessage("Task deleted");
 }
 
-
 // ---------------------------------------------------------
 // 10. SAMPLE TASKS (handy for a demo)
 // ---------------------------------------------------------
 
 function addSampleTasks() {
   const samples = [
-    { title: "Read chapter 4 on sorting algorithms", description: "Make notes on merge sort and quick sort.", course: "Data Structures", category: "assignments", dueDate: dateInDays(-2), priority: "high", completed: false },
-    { title: "Submit database design report", description: "Include the ER diagram.", course: "Database Systems", category: "assignments", dueDate: dateInDays(1), priority: "high", completed: false },
-    { title: "Build the group website prototype", description: "Home page and contact page first.", course: "Web Development", category: "projects", dueDate: dateInDays(5), priority: "medium", completed: false },
-    { title: "Statistics midterm", description: "Covers probability and hypothesis testing.", course: "Statistics", category: "examinations", dueDate: dateInDays(8), priority: "high", completed: false },
-    { title: "Renew library card", description: "", course: "Campus life", category: "personal", dueDate: dateInDays(3), priority: "low", completed: false },
-    { title: "Choose a project topic", description: "Agree on it with the group.", course: "Web Development", category: "projects", dueDate: dateInDays(-4), priority: "medium", completed: true }
+    {
+      title: "Read chapter 4 on sorting algorithms",
+      description: "Make notes on merge sort and quick sort.",
+      course: "Data Structures",
+      category: "assignments",
+      dueDate: dateInDays(-2),
+      priority: "high",
+      completed: false,
+    },
+    {
+      title: "Submit database design report",
+      description: "Include the ER diagram.",
+      course: "Database Systems",
+      category: "assignments",
+      dueDate: dateInDays(1),
+      priority: "high",
+      completed: false,
+    },
+    {
+      title: "Build the group website prototype",
+      description: "Home page and contact page first.",
+      course: "Web Development",
+      category: "projects",
+      dueDate: dateInDays(5),
+      priority: "medium",
+      completed: false,
+    },
+    {
+      title: "Statistics midterm",
+      description: "Covers probability and hypothesis testing.",
+      course: "Statistics",
+      category: "examinations",
+      dueDate: dateInDays(8),
+      priority: "high",
+      completed: false,
+    },
+    {
+      title: "Renew library card",
+      description: "",
+      course: "Campus life",
+      category: "personal",
+      dueDate: dateInDays(3),
+      priority: "low",
+      completed: false,
+    },
+    {
+      title: "Choose a project topic",
+      description: "Agree on it with the group.",
+      course: "Web Development",
+      category: "projects",
+      dueDate: dateInDays(-4),
+      priority: "medium",
+      completed: true,
+    },
   ];
 
   for (let i = 0; i < samples.length; i++) {
     const sample = samples[i];
-    sample.id = "task-" + Date.now() + "-" + i;  // add i so every id is different
+    sample.id = "task-" + Date.now() + "-" + i; // add i so every id is different
     sample.createdAt = Date.now() + i;
     tasks.push(sample);
   }
@@ -611,7 +685,6 @@ function addSampleTasks() {
   showMessage("Sample tasks added");
 }
 
-
 // ---------------------------------------------------------
 // 11. CONNECT THE BUTTONS AND INPUTS (event listeners)
 // ---------------------------------------------------------
@@ -619,7 +692,6 @@ function addSampleTasks() {
 dashboardButton.addEventListener("click", showDashboardView);
 allTasksButton.addEventListener("click", showTasksView);
 addTaskButton.addEventListener("click", openAddForm);
-sampleButton.addEventListener("click", addSampleTasks);
 
 taskForm.addEventListener("submit", handleFormSubmit);
 cancelFormButton.addEventListener("click", function () {
@@ -640,19 +712,26 @@ priorityFilter.addEventListener("change", showTaskList);
 document.getElementById("categoryAll").addEventListener("click", function () {
   selectCategory("all", this);
 });
-document.getElementById("categoryAssignments").addEventListener("click", function () {
-  selectCategory("assignments", this);
-});
-document.getElementById("categoryProjects").addEventListener("click", function () {
-  selectCategory("projects", this);
-});
-document.getElementById("categoryExaminations").addEventListener("click", function () {
-  selectCategory("examinations", this);
-});
-document.getElementById("categoryPersonal").addEventListener("click", function () {
-  selectCategory("personal", this);
-});
-
+document
+  .getElementById("categoryAssignments")
+  .addEventListener("click", function () {
+    selectCategory("assignments", this);
+  });
+document
+  .getElementById("categoryProjects")
+  .addEventListener("click", function () {
+    selectCategory("projects", this);
+  });
+document
+  .getElementById("categoryExaminations")
+  .addEventListener("click", function () {
+    selectCategory("examinations", this);
+  });
+document
+  .getElementById("categoryPersonal")
+  .addEventListener("click", function () {
+    selectCategory("personal", this);
+  });
 
 // ---------------------------------------------------------
 // 12. START THE APP
